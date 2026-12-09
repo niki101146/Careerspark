@@ -1,9 +1,5 @@
-# Render Blueprint: creates the database, the Django API and the React site in one go.
-databases:
-  - name: careerspark-db
-    plan: free
-    databaseName: careerspark
-    user: careerspark
+
+# Render Blueprint: Django API and React site
 
 services:
   # ---------------- Django API ----------------
@@ -18,28 +14,25 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
+
+      # Existing Neon PostgreSQL database
       - key: DATABASE_URL
-        fromDatabase:
-          name: careerspark-db
-          property: connectionString
+        sync: false
+
       - key: SECRET_KEY
         generateValue: true
+
       - key: DEBUG
         value: "False"
-      # Optional: create an admin login for /admin (fill these in the Render dashboard)
+
       - key: DJANGO_SUPERUSER_USERNAME
         sync: false
+
       - key: DJANGO_SUPERUSER_EMAIL
         sync: false
+
       - key: DJANGO_SUPERUSER_PASSWORD
         sync: false
-    # Uploaded resumes are lost on every restart unless they live on a persistent disk.
-    # Disks need a paid instance. To keep resumes: change plan to starter, then uncomment:
-    # disk:
-    #   name: uploads
-    #   mountPath: /var/data
-    #   sizeGB: 1
-    # and add an env var  MEDIA_ROOT = /var/data/media
 
   # ---------------- React site ----------------
   - type: web
@@ -51,9 +44,10 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 20.18.0
-      # Example: https://careerspark-api.onrender.com/api   (copy the real URL of the API service)
+
       - key: VITE_API_URL
         sync: false
+
     routes:
       - type: rewrite
         source: /*
