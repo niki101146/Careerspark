@@ -1,0 +1,18 @@
+# secrets and local files
+.env
+*.env.local
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+backend/staticfiles/
+
+# uploads
+media/
+backend/media/
+
+# node
+node_modules/
+dist/
