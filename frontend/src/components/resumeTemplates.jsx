@@ -16,10 +16,10 @@ export const buildData = (r, user) => ({
 });
 
 export const SAMPLE = {
-  name: 'Anita Kumar', headline: 'Full Stack Developer',
+  name: 'Shoba Niki', headline: 'Full Stack Developer',
   summary: 'Recent BCA graduate who builds responsive web apps with React and Django. Looking for an internship or junior role.',
-  email: 'anita@example.com', phone: '+91 98765 43210', location: 'Chennai, Tamil Nadu',
-  linkedin: 'linkedin.com/in/anita', website: '', photo: '',
+  email: 'shoba.niki@example.com', phone: '+91 98765 43210', location: 'Chennai, Tamil Nadu',
+  linkedin: 'linkedin.com/in/shoba-niki', website: '', photo: '',
   skills: [{ name: 'React', level: 4 }, { name: 'Django', level: 4 }, { name: 'Python', level: 5 }, { name: 'PostgreSQL', level: 3 }],
   languages: ['English', 'Tamil'], interests: ['Open source', 'Chess'],
   certs: ['Python Full Stack Development, 2026'],
